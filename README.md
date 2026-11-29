@@ -1,4 +1,5 @@
 ﻿# FireSight AI
+
 ### Intelligent Fire & Smoke Detection Using Computer Vision
 
 <p align="center">
@@ -31,17 +32,17 @@ Rather than focusing only on model implementation, FireSight AI emphasizes:
 
 ## Author & Project Information
 
-| Field | Details |
-|---|---|
-| Project Name | FireSight AI |
-| Author | **Sumair Ahmed Dero** |
-| Role | Project Developer & Researcher |
-| Academic Background | BS Artificial Intelligence |
-| Institution | University of Sindh, Jamshoro |
-| Project Category | Academic / Research-oriented Computer Vision |
-| Primary Domain | Artificial Intelligence & Deep Learning |
-| Programming Language | Python |
-| Repository | FireSight AI — Fire & Smoke Segmentation |
+| Field                | Details                                      |
+| -------------------- | -------------------------------------------- |
+| Project Name         | FireSight AI                                 |
+| Author               | **Sumair Ahmed Dero**                        |
+| Role                 | Project Developer & Researcher               |
+| Academic Background  | BS Artificial Intelligence                   |
+| Institution          | University of Sindh, Jamshoro                |
+| Project Category     | Academic / Research-oriented Computer Vision |
+| Primary Domain       | Artificial Intelligence & Deep Learning      |
+| Programming Language | Python                                       |
+| Repository           | FireSight AI — Fire & Smoke Segmentation     |
 
 ### Academic Project Description
 
@@ -65,14 +66,14 @@ This project is developed as an academic and research-oriented computer-vision i
 
 FireSight AI is being developed in independent phases.
 
-| Phase | Description | Status |
-|---|---|---|
-| Phase 01 | Project foundation and initial data engineering | Completed |
+| Phase    | Description                                                | Status                                           |
+| -------- | ---------------------------------------------------------- | ------------------------------------------------ |
+| Phase 01 | Project foundation and initial data engineering            | Completed                                        |
 | Phase 02 | Dataset inspection, annotation audit, and data preparation | Locally completed; quality follow-ups documented |
-| Phase 03 | U-Net model development and training/evaluation pipeline | Implementation completed; tests passed |
-| Phase 04 | YOLO11 segmentation pipeline, evaluation, and prediction | Implementation and local testing completed |
-| Phase 05 | U-Net vs YOLO11 comparative evaluation | Pending |
-| Phase 06 | Final research analysis and documentation | Planned |
+| Phase 03 | U-Net model development and training/evaluation pipeline   | Implementation completed; tests passed           |
+| Phase 04 | YOLO11 segmentation pipeline, evaluation, and prediction   | Implementation and local testing completed       |
+| Phase 05 | U-Net vs YOLO11 comparative evaluation                     | Pending                                          |
+| Phase 06 | Final research analysis and documentation                  | Planned                                          |
 
 ### Phase 02 — Dataset Engineering
 
@@ -127,20 +128,20 @@ Prediction and evaluation workflows were also smoke-tested locally.
 
 ## Models and Technologies
 
-| Component | Technology |
-|---|---|
-| Programming Language | Python |
-| Deep Learning Framework | PyTorch |
+| Component                       | Technology         |
+| ------------------------------- | ------------------ |
+| Programming Language            | Python             |
+| Deep Learning Framework         | PyTorch            |
 | Object Detection / Segmentation | Ultralytics YOLO11 |
-| Segmentation Architecture | U-Net |
-| API Framework | FastAPI |
-| Image Processing | OpenCV, Pillow |
-| Numerical Computing | NumPy |
-| Data Analysis | Pandas |
-| Visualization | Matplotlib |
-| Configuration | YAML |
-| Testing | Pytest |
-| Version Control | Git and GitHub |
+| Segmentation Architecture       | U-Net              |
+| API Framework                   | FastAPI            |
+| Image Processing                | OpenCV, Pillow     |
+| Numerical Computing             | NumPy              |
+| Data Analysis                   | Pandas             |
+| Visualization                   | Matplotlib         |
+| Configuration                   | YAML               |
+| Testing                         | Pytest             |
+| Version Control                 | Git and GitHub     |
 
 ---
 

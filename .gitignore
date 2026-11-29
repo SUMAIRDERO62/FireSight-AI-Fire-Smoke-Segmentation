@@ -1,28 +1,35 @@
-# FireSight AI — Git Ignore Rules
+﻿# ==========================================
+# FireSight AI - Root Git Ignore
+# ==========================================
 
-# Python caches
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
 
-# Virtual environments
+# Python virtual environments
 .venv/
+.venv-*/
+.venv-linux/
 venv/
 env/
 ENV/
 
-# Build and packaging
+# Python packaging
 build/
 dist/
 *.egg-info/
 .eggs/
 wheels/
+pip-wheel-metadata/
 
-# Secrets and local environment
+# Secrets and environment files
 .env
 .env.*
 !.env.example
@@ -35,7 +42,7 @@ credentials/
 # Jupyter
 .ipynb_checkpoints/
 
-# IDE and OS files
+# IDE and operating system
 .vscode/
 .idea/
 *.suo
@@ -52,7 +59,17 @@ logs/
 tmp/
 temp/
 
-# Model weights and generated ML artifacts
+# Node / frontend dependencies and builds
+node_modules/
+**/node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Model weights and exported models
 *.pt
 *.pth
 *.ckpt
@@ -61,43 +78,49 @@ temp/
 *.tflite
 *.h5
 *.keras
-models/checkpoints/
+models/checkpoints/*
+!models/checkpoints/.gitkeep
 models/weights/
+
+# Training and experiment outputs
 runs/
 wandb/
 mlruns/
+lightning_logs/
+tensorboard/
+checkpoints/
 
-# Datasets — do not commit raw or processed data
+# Dataset contents - keep only placeholders
 data/raw/*
-data/processed/*
-data/annotations/*
-data/interim/*
 !data/raw/.gitkeep
+data/processed/*
 !data/processed/.gitkeep
+data/annotations/*
 !data/annotations/.gitkeep
+data/interim/*
 !data/interim/.gitkeep
 
-# Generated reports and outputs
+# Generated reports and plots
 reports/figures/*
+!reports/figures/.gitkeep
 reports/results/*
-reports/phase02/figures/*
-reports/phase02/results/*
+!reports/results/.gitkeep
+reports/training/*
+!reports/training/.gitkeep
+
+# Runtime prediction outputs
+outputs/
 output/
 inference-results/
 
-# Keep placeholder files
-!.gitkeep
-
-# Generated archives — review before intentionally committing
+# Generated archives
 *.zip
 *.7z
 *.rar
 *.tar
 *.gz
-# Generated training history and plots
-reports/training/*
-!reports/training/.gitkeep
 
-# FireSight API runtime outputs
-outputs/
-
+# OS temporary files
+*.tmp
+*.bak
+*.orig
