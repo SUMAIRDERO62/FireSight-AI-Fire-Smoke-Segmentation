@@ -1,5 +1,11 @@
 # Phase 03 — U-Net Model Development
 
+> **Historical phase note:** This page describes the Phase 03 software work.
+> A later Phase 05 experiment trained and evaluated a U-Net using a separate
+> COCO polygon dataset; see
+> [`PHASE_05_DATASET_AND_EVALUATION.md`](PHASE_05_DATASET_AND_EVALUATION.md)
+> for that dataset, metrics, and reproducibility limits.
+
 ## Implemented Components
 
 - U-Net semantic segmentation architecture
@@ -68,6 +74,8 @@ GPU training is recommended for larger image sizes and datasets.
 
 ## Current Status
 
-Software implementation and automated tests must be verified before marking this phase complete.
-
-Real model training and performance evaluation remain dependent on verified segmentation annotations.
+The Phase 03 architecture, training/evaluation components, and prediction
+utilities remain part of the repository. The later Phase 05 training and
+comparison are separate from this phase record and do not establish broad
+model performance. Do not use D-Fire or DataCluster bounding boxes as
+segmentation ground truth.

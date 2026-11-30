@@ -23,7 +23,16 @@ D-Fire class IDs have counts from the user's complete non-empty label scan: clas
 
 ## Segmentation gate
 
-U-Net requires genuine pixel masks. YOLO11-seg requires polygon/mask instance annotations. Current bounding boxes do not meet either requirement. The project must obtain real masks/polygons through an approved segmentation dataset or manual annotation and quality review.
+U-Net requires genuine pixel masks. YOLO11-seg requires polygon/mask instance
+annotations. The D-Fire and DataCluster annotations audited in this phase are
+bounding boxes and do not meet either requirement.
+
+The later Phase 05 experiment used a separate Roboflow COCO polygon export
+with genuine segmentation annotations. Its source, license statement, class
+mapping, split counts, and evaluation results are documented in
+[`PHASE_05_DATASET_AND_EVALUATION.md`](PHASE_05_DATASET_AND_EVALUATION.md) and
+[`../data/README.md`](../data/README.md). This does not change the annotation
+type or suitability of the Phase 02 D-Fire/DataCluster datasets.
 
 ## Review checklist
 
@@ -33,4 +42,5 @@ U-Net requires genuine pixel masks. YOLO11-seg requires polygon/mask instance an
 - [ ] Review duplicate groups.
 - [ ] Inspect a sample of prepared images and labels.
 - [ ] Confirm no near-duplicate/source-sequence leakage using source metadata.
-- [ ] Do not train segmentation models until genuine masks/polygons exist.
+- [x] Do not treat Phase 02 bounding boxes as segmentation masks.
+- [x] Keep the separate Phase 05 segmentation source and its provenance documented.
