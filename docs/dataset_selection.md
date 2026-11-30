@@ -3,6 +3,13 @@
 **Research date:** 21 November 2026  
 **Status:** Proposed selection; awaiting project owner approval.
 
+> **Historical scope note:** This proposed Phase 01 decision predates the later
+> Phase 05 experiment. It remains the decision record for the Phase 01
+> candidates reviewed here. The separate Roboflow segmentation source used in
+> Phase 05 is documented in
+> [`PHASE_05_DATASET_AND_EVALUATION.md`](PHASE_05_DATASET_AND_EVALUATION.md);
+> it does not change the annotation types of D-Fire or DataCluster.
+
 ## 1. Decision summary
 
 **Do not approve a single existing Kaggle dataset as the final segmentation ground truth yet.**

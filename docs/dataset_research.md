@@ -4,6 +4,13 @@
 **Project root (user workstation):** `E:\BEST\FireSight AI`  
 **Status:** Research only. No datasets downloaded; no training performed.
 
+> **Historical scope note:** This Phase 01 desk review predates the later
+> Phase 05 experiment. It did not approve any candidate described in this
+> document as segmentation ground truth. Phase 05 subsequently used a separate
+> Roboflow COCO polygon export; see
+> [`PHASE_05_DATASET_AND_EVALUATION.md`](PHASE_05_DATASET_AND_EVALUATION.md)
+> for its provenance, license statement, preparation, and evaluation limits.
+
 ## 1. Research objective and acceptance criteria
 
 Identify image datasets suitable for two segmentation tasks:
