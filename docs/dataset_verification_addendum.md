@@ -2,6 +2,12 @@
 **Date:** 21 November 2026  
 **Purpose:** Corrections and additional publisher-level findings after approval of Option A.
 
+> **Historical scope note:** This Phase 01 verification addendum predates the
+> Phase 05 experiment and concerns the candidate sources discussed below. A
+> separate Roboflow COCO polygon export was used later; its provenance and
+> experiment-specific evidence are recorded in
+> [`PHASE_05_DATASET_AND_EVALUATION.md`](PHASE_05_DATASET_AND_EVALUATION.md).
+
 ## 1. D-Fire — publisher-level confirmation
 
 Original repository: https://github.com/gaia-solutions-on-demand/DFireDataset  
