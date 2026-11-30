@@ -11,6 +11,7 @@ from ...core.config import (
     UNET_CHECKPOINT,
     UNET_INPUT_CHANNELS,
     UNET_NUM_CLASSES,
+    PROJECT_ROOT,
 )
 
 
@@ -23,7 +24,7 @@ def load_unet_model() -> torch.nn.Module:
         raise FileNotFoundError(f"U-Net checkpoint not found: {checkpoint_path}")
 
     # Make the project's src directory available for model imports.
-    source_path = str(checkpoint_path.parents[4] / "src")
+    source_path = str(PROJECT_ROOT / "src")
 
     if source_path not in sys.path:
         sys.path.insert(0, source_path)

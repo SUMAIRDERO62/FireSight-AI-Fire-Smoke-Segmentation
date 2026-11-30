@@ -1,14 +1,18 @@
 
 """Image prediction endpoint."""
 
+import logging
 from io import BytesIO
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from PIL import Image
 
+from ....models.model_registry import ModelLoadError
 from ....services.prediction_service import predict_image
 from ....services.result_service import store_prediction
 from ....utils.image_validation import validate_image
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/predict", tags=["Prediction"])
 
@@ -65,16 +69,17 @@ async def predict(
             detail=str(exc),
         ) from exc
 
-    except FileNotFoundError as exc:
+    except ModelLoadError as exc:
         raise HTTPException(
             status_code=503,
-            detail=str(exc),
+            detail="Requested model is currently unavailable.",
         ) from exc
 
     except Exception as exc:
+        logger.exception("Prediction request failed.")
         raise HTTPException(
             status_code=500,
-            detail=f"Prediction failed: {exc}",
+            detail="Prediction failed due to an internal error.",
         ) from exc
 
     finally:

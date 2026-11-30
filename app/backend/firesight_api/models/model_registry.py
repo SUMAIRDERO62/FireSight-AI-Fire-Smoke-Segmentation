@@ -1,12 +1,20 @@
 
 """Central registry for FireSight AI segmentation models."""
 
+import logging
 from threading import Lock
 from typing import Any
 
 from ..core.config import UNET_CHECKPOINT, YOLO_CHECKPOINT
 from ..infrastructure.model_loaders.unet_loader import load_unet_model
 from ..infrastructure.model_loaders.yolo_loader import load_yolo_model
+
+
+logger = logging.getLogger(__name__)
+
+
+class ModelLoadError(RuntimeError):
+    """Raised when a configured model cannot be loaded."""
 
 
 MODEL_LOADERS = {
@@ -44,9 +52,10 @@ def get_model(model_name: str) -> Any:
             return model
 
         except Exception as exc:
-            _model_errors[model_name] = str(exc)
-            raise RuntimeError(
-                f"Failed to load model '{model_name}': {exc}"
+            logger.exception("Failed to load model '%s'.", model_name)
+            _model_errors[model_name] = "Model loading failed."
+            raise ModelLoadError(
+                f"Failed to load model '{model_name}'."
             ) from exc
 
 
