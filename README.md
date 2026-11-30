@@ -1,399 +1,236 @@
-﻿# FireSight AI
+# FireSight AI
 
-### Intelligent Fire & Smoke Detection Using Computer Vision
+FireSight AI is an image-based fire and smoke segmentation project with two
+model pipelines: a two-channel U-Net semantic segmenter and YOLO11-seg instance
+segmentation. A FastAPI backend serves inference and result artifacts; a React,
+TypeScript, and Vite frontend provides image upload and result visualization.
+The interface is for local development and research, not a deployed service.
 
-<p align="center">
-  <strong>Academic Computer Vision & Research Project</strong><br>
-  Dataset Engineering | Deep Learning | Object Detection | Image Segmentation
-</p>
+The project prioritizes genuine segmentation annotations, reproducible
+experiments, explicit limitations, and honest reporting. Detection bounding
+boxes are never used as segmentation masks.
 
----
+## Project information
 
-## Project Overview
+| Field | Details |
+|---|---|
+| Project | FireSight AI |
+| Author | Sumair Ahmed Dero |
+| Role | Project developer and researcher |
+| Academic background | BS Artificial Intelligence |
+| Institution | University of Sindh, Jamshoro |
+| Category | Academic/research computer vision |
+| Primary domain | Artificial intelligence and deep learning |
+| Models | U-Net semantic segmentation; YOLO11-seg instance segmentation |
+| Backend / frontend | FastAPI / React, TypeScript, Vite |
 
-**FireSight AI** is an academic computer-vision project focused on developing and evaluating intelligent systems for fire and smoke detection and segmentation.
+## Project objectives
 
-The project follows a structured research and engineering workflow, covering dataset investigation, annotation validation, model development, training pipelines, evaluation, and comparative analysis.
+- Explore fire and smoke recognition with semantic and instance segmentation.
+- Preserve annotation type, provenance, licensing, and split boundaries.
+- Compare U-Net and YOLO11-seg using genuine segmentation labels and
+  task-appropriate metrics.
+- Keep inference outputs distinct from ground-truth evaluation.
+- Make local setup, API behavior, test results, and remaining limitations
+  reproducible and explicit.
 
-The primary objective is to investigate how deep-learning architectures can identify fire and smoke in images and, where suitable pixel-level annotations are available, perform segmentation.
+## Current status
 
-Rather than focusing only on model implementation, FireSight AI emphasizes:
+| Area | Verified status |
+|---|---|
+| Backend and frontend integration | Local health, model listing, prediction, metadata, artifact endpoints, and UI workflow have been exercised. |
+| Automated backend tests | 80 passed; one Starlette/httpx deprecation warning remains. |
+| Frontend checks | Lint and production build passed. Vite reports a large-chunk advisory. |
+| Continuous integration | Latest observed remote run failed collection because `torch` was missing. The worktree includes a CPU PyTorch/segmentation dependency fix; a new remote run is pending. |
+| Model evaluation | A 20-image Phase 05 comparison report exists locally; a separate 16-image YOLO evaluation reports poor segmentation. See [dataset and evaluation evidence](docs/PHASE_05_DATASET_AND_EVALUATION.md). |
+| Deployment | Not configured. Public deployment is a separate future phase. |
 
-- Dataset quality and annotation reliability.
-- Reproducible data preparation and experiments.
-- Deep-learning model development.
-- Automated testing and validation.
-- Transparent evaluation and reporting.
-- Responsible interpretation of experimental results.
+Local tests and inference do not establish production readiness or general
+model quality. Checkpoint, dataset, and generated result files are local
+artifacts excluded from Git.
 
-> **Current research status:** Phase 03 U-Net development and Phase 04 YOLO11-seg pipeline implementation have been completed and tested locally. Full GPU training and final comparative evaluation remain pending.
+## Repository map
 
----
+- `app/backend/` — FastAPI application, model loading, inference, and result storage.
+- `app/frontend/` — React/TypeScript/Vite application.
+- `src/firesight/` — reusable data, model, training, and evaluation components.
+- `scripts/` — dataset preparation, training, prediction, and evaluation commands.
+- `configs/` — model and training YAML configuration.
+- `tests/` — backend, model, and API tests.
+- `docs/` — architecture, methodology, dataset, and phase documentation.
+- `data/`, `models/checkpoints/`, `runs/`, `outputs/`, and most report artifacts
+  contain local/generated data and are not tracked.
 
-## Author & Project Information
+See [architecture](docs/architecture.md), [methodology](docs/methodology.md),
+and [API reference](docs/api_reference.md) for details.
 
-| Field                | Details                                      |
-| -------------------- | -------------------------------------------- |
-| Project Name         | FireSight AI                                 |
-| Author               | **Sumair Ahmed Dero**                        |
-| Role                 | Project Developer & Researcher               |
-| Academic Background  | BS Artificial Intelligence                   |
-| Institution          | University of Sindh, Jamshoro                |
-| Project Category     | Academic / Research-oriented Computer Vision |
-| Primary Domain       | Artificial Intelligence & Deep Learning      |
-| Programming Language | Python                                       |
-| Repository           | FireSight AI — Fire & Smoke Segmentation     |
+## Project phases
 
-### Academic Project Description
+The repository retains earlier phase records and implementation artifacts:
+dataset research (Phase 01), dataset engineering (Phase 02), U-Net development
+(Phase 03), YOLO11-seg development (Phase 04), and model comparison (Phase 05).
+Phase 06 is the historical research-analysis phase.
+See [Phase 01 research](docs/dataset_research.md),
+[Phase 02 engineering](docs/PHASE_02_DATA_ENGINEERING.md),
+[Phase 03 model development](docs/PHASE_03_MODEL_DEVELOPMENT.md),
+[Phase 04 YOLO11-seg](docs/PHASE_04_YOLO11_SEGMENTATION.md), and
+[Phase 05 evidence](docs/PHASE_05_DATASET_AND_EVALUATION.md). Historical
+research notes are preserved as records of their original scope; read the
+Phase 05 note for later data and evaluation evidence.
 
-This project is developed as an academic and research-oriented computer-vision initiative. It explores the application of deep-learning techniques to fire and smoke recognition, with particular attention to dataset engineering, model architecture, segmentation methods, and experimental evaluation.
+Phases 07–09 cover integration, documentation, and repository finalization.
+Their current local verification and remaining remote-CI/owner-review steps
+are recorded in the corresponding phase notes. Public deployment is Phase 10
+and remains out of scope.
 
----
+### Earlier project work
 
-## Project Objectives
+- **Phase 01:** Dataset research distinguished detection boxes from genuine
+  segmentation annotation; the research notes preserve the original source
+  review.
+- **Phase 02:** D-Fire YOLO and inspected DataCluster Pascal VOC labels were
+  audited as bounding boxes. Split integrity, duplicate checks, and data
+  quality findings are recorded separately.
+- **Phase 03:** U-Net model, training/evaluation components, and prediction
+  utilities were implemented with tests.
+- **Phase 04:** YOLO11-seg preparation, training, evaluation, and prediction
+  components were implemented. An earlier one-epoch CPU checkpoint was only
+  a pipeline smoke test, not evidence of final model quality.
+- **Phase 05:** A later Roboflow COCO polygon source supported a 20-image
+  comparison. Its results and limitations are documented independently of
+  the Phase 01 candidate review.
+- **Phase 06:** Historical research-analysis phase; retain and consult its
+  existing artifacts rather than treating the later Phase 05 comparison as
+  universal performance evidence.
 
-1. **Fire and Smoke Recognition** — Investigate automated recognition of fire and smoke in images.
-2. **Dataset Engineering** — Inspect, validate, organize, and prepare image datasets and annotations.
-3. **Deep Learning Models** — Develop and investigate U-Net and YOLO-based architectures.
-4. **Image Segmentation** — Explore pixel-level fire and smoke segmentation using genuine segmentation annotations.
-5. **Model Evaluation** — Compare models using appropriate quantitative and qualitative metrics.
-6. **Reproducibility** — Maintain configurations, deterministic data splits, automated tests, and experiment reports.
-7. **Research Documentation** — Record methodology, limitations, findings, and future improvements.
+These are concise context notes, not a replacement for the detailed phase
+records linked above.
 
----
+## Requirements
 
-## Development Progress
+- Python 3.12.
+- Node.js and npm compatible with the frontend lockfile.
+- CPU is supported by the current API configuration. GPU availability and
+  compatible PyTorch/CUDA versions depend on the machine.
+- Local model checkpoints for inference. A fresh clone does not include them.
 
-FireSight AI is being developed in independent phases.
+## Backend setup
 
-| Phase    | Description                                                | Status                                           |
-| -------- | ---------------------------------------------------------- | ------------------------------------------------ |
-| Phase 01 | Project foundation and initial data engineering            | Completed                                        |
-| Phase 02 | Dataset inspection, annotation audit, and data preparation | Locally completed; quality follow-ups documented |
-| Phase 03 | U-Net model development and training/evaluation pipeline   | Implementation completed; tests passed           |
-| Phase 04 | YOLO11 segmentation pipeline, evaluation, and prediction   | Implementation and local testing completed       |
-| Phase 05 | U-Net vs YOLO11 comparative evaluation                     | Pending                                          |
-| Phase 06 | Final research analysis and documentation                  | Planned                                          |
-
-### Phase 02 — Dataset Engineering
-
-Work included:
-
-- D-Fire image and label pairing inspection.
-- DataCluster annotation-format inspection.
-- Dataset manifests and annotation statistics.
-- Reproducible train, validation, and test preparation.
-- Duplicate and annotation-quality investigations.
-
-Important data-quality findings:
-
-- D-Fire annotations inspected during the initial audit used YOLO bounding-box format.
-- DataCluster annotations inspected during the audit used Pascal VOC XML bounding boxes.
-- Some invalid D-Fire annotation rows were identified during follow-up diagnostics.
-- The authoritative mapping of D-Fire numeric class IDs requires verification.
-
-**Important:** Bounding-box annotations are not segmentation masks. They must not be treated as pixel-level ground truth.
-
-### Phase 03 — U-Net Development
-
-The U-Net development pipeline includes:
-
-- U-Net model implementation.
-- Training workflow.
-- Evaluation components.
-- Prediction and visualization support.
-- Automated tests.
-
-The Phase 03 implementation was completed and recorded in the project Git history.
-
-### Phase 04 — YOLO11 Segmentation Pipeline
-
-The YOLO11-seg development work includes:
-
-- YOLO annotation auditing and visualization.
-- Dataset preparation and split-safety utilities.
-- Duplicate-pair verification and dataset analysis.
-- YOLO11 segmentation configuration.
-- Model and training components.
-- Evaluation and prediction scripts.
-- Automated Phase 04 tests.
-
-**Local verification:** The complete test suite reported 70 passing tests. One dependency deprecation warning was reported; it did not cause a test failure.
-
-Prediction and evaluation workflows were also smoke-tested locally.
-
-**Training qualification:** The currently tested YOLO checkpoint was produced through a one-epoch CPU smoke test. It verifies pipeline execution, not final model performance. Full GPU training is still required.
-
----
-
-## Models and Technologies
-
-| Component                       | Technology         |
-| ------------------------------- | ------------------ |
-| Programming Language            | Python             |
-| Deep Learning Framework         | PyTorch            |
-| Object Detection / Segmentation | Ultralytics YOLO11 |
-| Segmentation Architecture       | U-Net              |
-| API Framework                   | FastAPI            |
-| Image Processing                | OpenCV, Pillow     |
-| Numerical Computing             | NumPy              |
-| Data Analysis                   | Pandas             |
-| Visualization                   | Matplotlib         |
-| Configuration                   | YAML               |
-| Testing                         | Pytest             |
-| Version Control                 | Git and GitHub     |
-
----
-
-## Project Structure
-
-```text
-FireSight-AI/
-│
-├── configs/
-│   └── yolo11_seg.yaml
-│
-├── data/
-│   ├── raw/                 # Original datasets (not committed)
-│   ├── interim/             # Temporary data (not committed)
-│   ├── processed/           # Prepared datasets (not committed)
-│   └── annotations/         # Annotation data (not committed)
-│
-├── docs/                    # Phase documentation
-│
-├── models/                  # Model-related resources
-│
-├── reports/                 # Evaluation and research reports
-│
-├── scripts/
-│   ├── audit_yolo_annotations.py
-│   ├── create_annotation_contact_sheets.py
-│   ├── create_split_safe_dataset.py
-│   ├── evaluate_yolo11_seg.py
-│   ├── prepare_yolo_dataset.py
-│   ├── predict_yolo11_seg.py
-│   ├── train_yolo11_seg.py
-│   └── visualize_yolo_annotations.py
-│
-├── src/
-│   └── firesight/
-│       ├── data/
-│       ├── evaluation/
-│       ├── models/
-│       └── training/
-│
-├── tests/
-│   ├── phase03/
-│   └── phase04/
-│
-├── requirements.txt
-├── pyproject.toml
-├── pytest.ini
-├── .gitignore
-└── README.md
-```
-
-Generated datasets, model weights, and experiment outputs are intentionally excluded from version control.
-
----
-
-## Installation & Setup
-
-### 1. Clone the repository
+From a directory where you want the repository clone, in PowerShell:
 
 ```powershell
 git clone https://github.com/SUMAIRDERO62/FireSight-AI-Fire-Smoke-Segmentation.git
-
-cd FireSight-AI-Fire-Smoke-Segmentation
-```
-
-### 2. Create a virtual environment
-
-```powershell
+Set-Location FireSight-AI-Fire-Smoke-Segmentation
 py -3.12 -m venv .venv
-```
-
-### 3. Activate the environment
-
-```powershell
 .\.venv\Scripts\Activate.ps1
-```
-
-If PowerShell blocks activation in the current session:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-```
-
-Then activate the environment again.
-
-### 4. Install dependencies
-
-```powershell
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[dev,segmentation]"
+python -m uvicorn app.backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-### 5. Verify Python and dependencies
+For GPU training, install the PyTorch/torchvision build matching the machine's
+CUDA setup instead of the CPU-wheel command. The API configuration currently
+selects CPU inference.
+
+The API is available at `http://127.0.0.1:8000`; interactive OpenAPI
+documentation is at `http://127.0.0.1:8000/docs`. Check
+`http://127.0.0.1:8000/api/v1/health` for service and checkpoint status.
+
+Check the active checkpoint paths and inference settings in
+[`app/backend/firesight_api/core/config.py`](app/backend/firesight_api/core/config.py):
+
+- U-Net: `models/checkpoints/phase05_unet/unet_best.pth`
+- YOLO11-seg: `runs/segment/firesight_phase05_fair_yolo11n_seg/weights/best.pt`
+
+The API does not download weights. Missing checkpoints leave the API degraded
+or the requested model unavailable; they are not replaced with dummy outputs.
+See [`models/README.md`](models/README.md) for checkpoint notes.
+
+## Frontend setup
+
+With the backend running, use a second terminal:
 
 ```powershell
-python --version
-python -m pip list
+Set-Location app\frontend
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-For GPU training, install a PyTorch build compatible with the target machine's CUDA environment and verify GPU availability before starting experiments.
+Open the Vite URL, normally `http://127.0.0.1:5173/`. The development proxy
+forwards `/api` requests to `http://127.0.0.1:8000`. See the
+[frontend README](app/frontend/README.md).
 
----
+## Tests and build checks
 
-## Running Tests
-
-Run the complete test suite from the repository root:
+From the repository root:
 
 ```powershell
 python -m pytest -q
 ```
 
-For Phase 04 tests:
+Frontend checks:
 
 ```powershell
-python -m pytest tests/phase04 -q
+Set-Location app\frontend
+npm run lint
+npm run build
 ```
 
-For Phase 03 tests:
+For focused model tests, run `python -m pytest tests/phase03 -q`,
+`python -m pytest tests/phase04 -q`, or `python -m pytest tests/phase05 -q`.
 
-```powershell
-python -m pytest tests/phase03 -q
-```
+The latest local verification recorded 80 passing backend tests with one
+dependency deprecation warning. The frontend lint and build both passed. These
+checks do not evaluate segmentation accuracy. CI uses CPU PyTorch wheels in
+[`.github/workflows/test.yml`](.github/workflows/test.yml); remote CI status
+must be checked on GitHub after an authorized push or pull request.
+Python dependencies are specified as minimum-version ranges in
+[`pyproject.toml`](pyproject.toml) and [`requirements.txt`](requirements.txt);
+there is no Python lockfile, so exact environments may differ over time.
 
-The reported local full-suite result for the current implementation was:
+## Dataset provenance and annotation policy
 
-```text
-70 passed
-```
+The Phase 05 experiment uses the Roboflow Universe
+[Fire and Smoke Segmentation dataset](https://universe.roboflow.com/roboflow-universe-projects/fire-and-smoke-segmentation),
+exported as `Fire and Smoke Segmentation - v1 raw-images` on 2023-06-07.
+Its embedded dataset README states CC BY 4.0. The archive documents 141 train,
+40 validation, and 20 test images with COCO segmentation polygons. The tracked
+dataset documentation records category mapping and the source attribution;
+the archive itself is not distributed here.
 
-Test results verify the tested software behavior; they do not establish final model accuracy or dataset correctness.
+D-Fire YOLO labels and the inspected DataCluster Pascal VOC labels are
+bounding-box annotations, not segmentation ground truth. They must not be
+converted to masks and reported as real segmentation labels. See
+[`data/README.md`](data/README.md) and
+[`docs/PHASE_02_DATA_ENGINEERING.md`](docs/PHASE_02_DATA_ENGINEERING.md).
 
----
+## Evaluation findings and limitations
 
-## Experimental Methodology
+The Phase 05 report evaluates both models on the same 20 original COCO test
+images. It reports macro pixel Dice/IoU of `0.82900`/`0.71488` for U-Net and
+`0.86145`/`0.75827` for YOLO11-seg. The comparison script also reports native
+YOLO instance-mask AP separately. These values apply only to those checkpoints,
+that split, and that evaluation implementation; they are not a claim of
+general performance.
 
-The planned comparative evaluation will use a consistent experimental methodology.
+A separate YOLO smoke-test evaluation used another checkpoint and a 16-image
+split; it reported macro Dice `0.0110498` and IoU `0.0055748`, which are poor
+results. It must not be conflated with the Phase 05 comparison. The dataset,
+checkpoint, protocol, and evaluation caveats are in
+[`docs/PHASE_05_DATASET_AND_EVALUATION.md`](docs/PHASE_05_DATASET_AND_EVALUATION.md).
 
-### Quantitative Metrics
+Training/inference time is hardware-dependent. The current backend is
+configured for CPU. Do not infer model quality from a live API smoke test or
+from latency alone. The 20-image test set is small, and a fresh independent
+reproduction with fully recorded hardware/software provenance remains
+necessary before drawing broader conclusions.
 
-- Dice coefficient.
-- Intersection over Union (IoU).
-- Per-class IoU.
-- Precision and recall.
-- Inference time per image.
-- Model size and computational requirements.
-- YOLO mask mAP where applicable.
+## Integrity and scope
 
-Detection mAP and pixel-level segmentation IoU measure different tasks and will not be treated as interchangeable metrics.
-
-### Qualitative Evaluation
-
-The research will also inspect:
-
-- Correctly segmented fire and smoke regions.
-- Missed detections and false positives.
-- Boundary quality.
-- Small or partially visible objects.
-- Difficult lighting and background conditions.
-- Differences between U-Net and YOLO11 predictions.
-
-No final model winner will be declared without completed, comparable experiments.
-
----
-
-## Dataset & Research Integrity
-
-The following principles guide this project:
-
-1. Preserve original datasets.
-2. Do not commit raw or processed datasets without appropriate permission.
-3. Do not invent annotation class mappings.
-4. Do not convert bounding boxes into segmentation masks and present them as ground truth.
-5. Record malformed annotations and data exclusions.
-6. Keep train, validation, and test splits reproducible.
-7. Investigate duplicate and near-duplicate data leakage.
-8. Avoid tuning on the independent test set.
-9. Record hardware, configuration, preprocessing, and evaluation methodology.
-10. Report limitations and unsuccessful experiments honestly.
-
-Dataset licensing and redistribution permissions must be reviewed before publishing dataset contents or sample images.
-
----
-
-## Roadmap
-
-### Completed / Locally Verified
-
-- [x] Initial project foundation.
-- [x] Dataset inspection and engineering workflows.
-- [x] U-Net model development pipeline.
-- [x] YOLO11 segmentation pipeline implementation.
-- [x] Evaluation and prediction scripts.
-- [x] Automated local test suite verification.
-
-### In Progress / Planned
-
-- [ ] Final review of dataset class semantics.
-- [ ] Final annotation-quality verification.
-- [ ] Full U-Net training on suitable GPU hardware.
-- [ ] Full YOLO11-seg training on suitable GPU hardware.
-- [ ] Evaluation using the same independent test set.
-- [ ] U-Net vs YOLO11 quantitative comparison.
-- [ ] Qualitative prediction comparison.
-- [ ] Failure-case analysis.
-- [ ] Final research report and conclusions.
-
----
-
-## Limitations
-
-The current implementation should be interpreted in the context of its development stage.
-
-- Full GPU training has not yet been completed.
-- The CPU smoke-test checkpoint is not a final research model.
-- Initial bounding-box datasets do not establish segmentation readiness.
-- Final performance metrics have not yet been established.
-- Comparative conclusions require completed experiments under consistent conditions.
-
-These limitations are documented to distinguish verified engineering progress from future research objectives.
-
----
-
-## Version Control
-
-This project uses Git and GitHub to maintain a structured development history.
-
-Example workflow:
-
-```powershell
-git status --short
-git diff --check
-git add README.md
-git commit -m "docs: improve project documentation"
-git push origin main
-```
-
-Only reviewed source code, tests, configuration, and documentation should be committed. Datasets, model weights, generated outputs, credentials, and local environment files must remain excluded.
-
----
-
-## Project Vision
-
-The long-term vision of FireSight AI is to develop a reliable and reproducible computer-vision workflow for fire and smoke analysis.
-
-The project aims to combine sound dataset engineering, deep-learning model development, meaningful evaluation, and transparent research practices.
-
-**Built with Python, PyTorch, Computer Vision, and a research-first mindset.**
-
----
-
-<p align="center">
-  <strong>FireSight AI</strong><br>
-  Developed by <strong>Sumair Ahmed Dero</strong><br>
-  Academic Computer Vision Project
-</p>
+- Preserve original data and source provenance; respect the dataset's terms.
+- Keep train, validation, and test splits separate.
+- Never fabricate masks, metrics, charts, model outputs, or experimental findings.
+- Distinguish pixel-level segmentation metrics from detection or native instance-mask metrics.
+- Do not tune thresholds or model choices against the test set.
+- Public deployment is outside Phases 07–09 and is not included in this repository setup.
